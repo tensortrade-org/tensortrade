@@ -140,13 +140,13 @@ for wallet in portfolio.wallets:
         dtype="float"
     )
 
-    symbol = w.instrument.symbol
+    symbol = wallet.instrument.symbol
 
-    if symbol == portfolio.base_instrument.symbol
+    if symbol == portfolio.base_instrument.symbol:
         worth_streams += [total_balance]
     else:
         price = Stream.select(
-            w.exchange.streams(),
+            wallet.exchange.streams(),
             lambda s: s.name.endswith(symbol)
         )
         worth_streams += [(price * total_balance)]
